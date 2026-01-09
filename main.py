@@ -1,7 +1,9 @@
 from flask import Flask, render_template
+from user.users import users_bp
 
 
 app = Flask(__name__)
+app.register_blueprint(users_bp)
 
 questions = [
     {"id": 1, "question": "How to install python?", "text": "Я не понимвю как установить пайтон"}, 
@@ -10,7 +12,6 @@ questions = [
 
 answers = [
     {"id": 1, "qid": 1, "answer": "ДЛОФЫДЛОФВдлдлфы"},
-
 ]
 
 
