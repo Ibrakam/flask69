@@ -11,3 +11,19 @@ def main():
     return f"Добр пожаловать на наш сайт {reg_url + login_url}"
 
 
+
+users = []
+
+@users_bp.route("/register", methods=["GET", "POST"])
+def register_user():
+    form = RegisterForm()
+    if request.method == "POST":
+        if form.validate_on_submit():
+            name = form.name.data
+            email = form.email.data
+            password = form.password1.data
+            users.append({"name": name, "email": email, "password": password})
+            print(users)
+            return "Регистрация прошла успешно"
+    return render_template("register.html", form=form)
+

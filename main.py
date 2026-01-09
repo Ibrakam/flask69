@@ -5,6 +5,10 @@ from user.users import users_bp
 app = Flask(__name__)
 app.register_blueprint(users_bp)
 
+app.config["CSRF_ENABLED"] = True
+app.config["SECRET_KEY"] = "ljksdflkjsdljk"
+
+
 questions = [
     {"id": 1, "question": "How to install python?", "text": "Я не понимвю как установить пайтон"}, 
     {"id": 2, "question": "Что такое Flask?", "text": "Как работать с фласком?"}
